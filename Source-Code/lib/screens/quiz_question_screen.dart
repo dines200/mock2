@@ -21,19 +21,29 @@ class QuizQuestionScreen extends StatefulWidget {
 
 class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
   late final List<QuizQuestion> _questions;
+  late List<int?> _selectedAnswers;
   int _currentIndex = 0;
-  int? _selectedOption;
-  int _score = 0;
   late int _remainingSeconds;
   Timer? _timer;
   bool _isFinished = false;
 
   static const List<String> _optionLabels = ['A', 'B', 'C', 'D'];
 
+  int get _score {
+    var total = 0;
+    for (var i = 0; i < _questions.length; i++) {
+      if (_selectedAnswers[i] == _questions[i].correctIndex) {
+        total++;
+      }
+    }
+    return total;
+  }
+
   @override
   void initState() {
     super.initState();
     _questions = QuizData.forCategory(widget.categoryTitle);
+    _selectedAnswers = List<int?>.filled(_questions.length, null);
     _remainingSeconds = widget.timeLimitMinutes * 60;
     _startTimer();
   }
@@ -65,17 +75,19 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
     return '$minutes:$seconds';
   }
 
-  void _handleNext() {
-    if (_selectedOption == null) return;
+  void _handlePrevious() {
+    if (_currentIndex == 0) return;
+    setState(() {
+      _currentIndex--;
+    });
+  }
 
-    if (_selectedOption == _questions[_currentIndex].correctIndex) {
-      _score++;
-    }
+  void _handleNext() {
+    if (_selectedAnswers[_currentIndex] == null) return;
 
     if (_currentIndex < _questions.length - 1) {
       setState(() {
         _currentIndex++;
-        _selectedOption = null;
       });
     } else {
       _timer?.cancel();
@@ -90,8 +102,7 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
     _timer?.cancel();
     setState(() {
       _currentIndex = 0;
-      _selectedOption = null;
-      _score = 0;
+      _selectedAnswers = List<int?>.filled(_questions.length, null);
       _remainingSeconds = widget.timeLimitMinutes * 60;
       _isFinished = false;
     });
@@ -263,12 +274,12 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
                   itemCount: question.options.length,
                   separatorBuilder: (_, _) => const SizedBox(height: 10),
                   itemBuilder: (context, index) {
-                    final isSelected = _selectedOption == index;
+                    final isSelected = _selectedAnswers[_currentIndex] == index;
                     return InkWell(
                       borderRadius: BorderRadius.circular(14),
                       onTap: () {
                         setState(() {
-                          _selectedOption = index;
+                          _selectedAnswers[_currentIndex] = index;
                         });
                       },
                       child: AnimatedContainer(
@@ -340,15 +351,45 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
                 ),
               ),
               const SizedBox(height: 12),
-              FilledButton(
-                onPressed: _selectedOption == null ? null : _handleNext,
-                child: Text(
-                  isLast ? 'Submit Quiz' : 'Next Question',
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: _currentIndex == 0 ? null : _handlePrevious,
+                      icon: const Icon(Icons.arrow_back_rounded),
+                      label: const Text(
+                        'Previous',
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppTheme.primaryBlue,
+                        side: const BorderSide(color: AppTheme.primaryBlue),
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                    ),
                   ),
-                ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: FilledButton(
+                      onPressed: _selectedAnswers[_currentIndex] == null
+                          ? null
+                          : _handleNext,
+                      child: Text(
+                        isLast ? 'Submit Quiz' : 'Next Question',
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
