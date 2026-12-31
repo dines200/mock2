@@ -1,99 +1,65 @@
-# <App Name>
+# Aidquiz
 
-> **Chest No:** `<Chest Number>`  
-> **Platform:** Android (Flutter)  
-> **Latest Release:** `v1.0.0` — `apk/<AppName>.apk`  
-> **Status:** `<Completed / Prototype / In Progress>`
+> **Platform:** Android & Web (Flutter)  
+> **Package / Application ID:** `com.aidquiz.app` (`aidquiz`)  
+> **Latest Release:** `v1.0.0` — `apk/Aidquiz.apk`  
+> **Status:** Ready for Local Build & APK Generation
 
 ---
 
 ## Description
 
-<!-- Write a clear, engaging 6–8 line description covering:
-  1. What the app is and the real-world problem it solves.
-  2. Who the target users are.
-  3. Core workflows (what a user can actually do end-to-end).
-  4. What makes the experience smooth, safe, or practical.
-  5. Whether it runs offline/locally or connects to a backend.
-  6. The overall design approach (e.g., accessible Material 3 UI). -->
-
-`<Line 1: Introduce the app and the problem it addresses.>`
-`<Line 2: Explain who the primary users are and how they benefit.>`
-`<Line 3: Describe the core end-to-end workflow.>`
-`<Line 4: Highlight key capabilities such as search, filtering, tracking, or alerts.>`
-`<Line 5: Explain data storage/persistence and offline support.>`
-`<Line 6: Mention the UI/UX design focus (accessibility, clarity, light/dark mode).>`
-`<Line 7: Note privacy, validation, or safety safeguards included.>`
-`<Line 8: Summarize the current scope (e.g., local demo vs. live multi-user backend).>`
+**Aidquiz** is an interactive Flutter first-aid learning and quiz application designed with a clean **red, white, and blue** Material 3 interface. It helps learners practice essential emergency response skills—covering **Basic First Aid**, **CPR**, **Burns**, **Bleeding**, **Fractures**, and a **5-question Daily First Aid Quiz**—through timed multiple-choice quizzes with instant answer feedback and explanations. Users can search and bookmark topics, review their score history, track category progress, compete on a medal-badged leaderboard, unlock achievement badges, share quiz invites/results, toggle Light/Dark mode, and manage notification reminders. All core quiz data and navigation run **100% locally offline** without requiring a backend.
 
 ---
 
-## Outcome
+## Application Workflow
 
-<!-- Summarize the concrete results achieved by this application in 3–5 lines or bullets. -->
+```text
+SplashScreen (2.5s fade & scale animation)
+   └──► WelcomeScreen (First-aid intro + "Get Started")
+           └──► MainNavigationScreen (5-Tab Bottom NavigationBar)
+                   ├── HomeScreen
+                   │      ├── Daily First Aid Quiz (5 Qs) ──► QuizInstructionScreen ──► QuizQuestionScreen ──► ResultScreen
+                   │      ├── Search Bar & Bookmark Filter Chips (All / Bookmarked)
+                   │      └── Category Cards (Basic First Aid, CPR, Burns, Bleeding, Fractures)
+                   ├── QuizHistoryScreen (Attempts sorted by highest score)
+                   ├── LeaderboardScreen (Top 3 Gold/Silver/Bronze podium + rankings)
+                   ├── ProfileScreen (Edit Name/Username, Learning Progress, Achievements)
+                   └── SettingsScreen (Dark/Light Mode, Practice Reminders, Help & Support, Logout)
+```
 
-- **User Impact:** `<How the app simplifies, speeds up, or improves the target task.>`
-- **Functional Deliverable:** `<Fully working Flutter prototype with X screens, local persistence, and release APK.>`
-- **Quality & Reliability:** `<Verified with flutter analyze, unit/widget tests, and device/emulator testing.>`
+### Quiz Execution Flow
+1. **Select Topic:** Tap **Start Daily Quiz (5 Qs)** or any category card on `HomeScreen`.
+2. **Instructions (`QuizInstructionScreen`):** View total questions, time limit, and rules, or tap **Share** to invite friends.
+3. **Timed Quiz (`QuizQuestionScreen`):**
+   - Live countdown timer (`MM:SS`) in the `AppBar` (highlights red at `<= 30s` and auto-submits at `00:00`).
+   - Single-answer selection (`A`–`D` radio options) with immediate **Correct! / Incorrect** feedback and explanation.
+   - **Previous** and **Next Question / Submit Quiz** buttons preserve answers across navigation.
+4. **Results (`ResultScreen`):** Displays circular percentage ring, `correct / total` score, Correct/Incorrect/Skipped cards, **Retry Quiz**, **Share**, and **Home** buttons.
 
 ---
 
-## Technology Used
+## Technical Architecture & Process
 
-| Category | Technology / Tool |
+| Layer | Implementation |
 |---|---|
-| **Framework & Language** | Flutter, Dart |
-| **UI & Design** | Material 3 (`ThemeData`, light/dark themes, responsive layout) |
-| **State Management** | `<e.g., Provider / Riverpod / ChangeNotifier>` |
-| **Local Storage / DB** | `<e.g., SQLite (sqflite) / SharedPreferences / Hive>` |
-| **Media & Device APIs** | `<e.g., image_picker, path_provider, notifications, location>` |
-| **Testing & Quality** | `flutter_test`, `flutter analyze` |
-| **Version Control** | Git, GitHub (`commit-progression-changelog-builder` workflow) |
+| **Framework & Language** | Flutter & Dart (`sdk: ^3.14.3`) |
+| **Design System** | Material 3 (`AppTheme.lightTheme` & `AppTheme.darkTheme`) in `lib/theme/app_theme.dart` |
+| **Theme State** | `ValueNotifier<ThemeMode>` in `lib/theme/theme_controller.dart` |
+| **Navigation** | `IndexedStack` + Material 3 `NavigationBar` in `lib/screens/main_navigation_screen.dart` |
+| **Responsive Layout** | `ResponsiveHelper` & `ResponsiveCenter` in `lib/widgets/responsive_layout.dart` (adapts 2–4 grid columns, padding, and max width across phones & tablets) |
+| **Quiz Data & Logic** | `QuizQuestion` & `QuizData` in `lib/models/quiz_question.dart` |
+| **Sharing** | `QuizShareSheet` in `lib/widgets/quiz_share_sheet.dart` using `Clipboard` + channel quick-actions |
+| **Android Config** | `applicationId = "com.aidquiz.app"`, `android:label="Aidquiz"`, `MainActivity.kt` in `com.aidquiz.app` |
+| **Testing** | `flutter_test` widget tests in `Source-Code/test/widget_test.dart` |
 
----
-
-## Key Features
-
-- **<Feature 1 Name>:** `<1–2 line explanation of what it does and why it matters.>`
-- **<Feature 2 Name>:** `<1–2 line explanation.>`
-- **<Feature 3 Name>:** `<1–2 line explanation.>`
-- **<Feature 4 Name>:** `<1–2 line explanation.>`
-- **<Feature 5 Name>:** `<1–2 line explanation.>`
-- **<Feature 6 Name>:** `<1–2 line explanation.>`
-
----
-
-## Screenshots
-
-<!-- Replace or add screenshots saved inside assets/screenshots/ -->
-
-| App Shell | `<Screen 2>` | `<Screen 3>` |
-| :---: | :---: | :---: |
-| ![App Shell](assets/screenshots/01-app-shell.png) | `<!-- assets/screenshots/02-...png -->` | `<!-- assets/screenshots/03-...png -->` |
-
----
-
-## App Icon (Optional)
-
-To set a custom Android app icon:
-1. Upload a square PNG image to `assets/icon.png` (recommended `1024×1024`).
-2. Run inside `Source-Code/`:
-   ```bash
-   flutter pub get
-   dart run flutter_launcher_icons
-   ```
-3. Rebuild the app/APK.
-
-> **No image?** Just leave it — if `assets/icon.png` isn't added, the default Flutter icon stays as-is and nothing breaks.
-
----
-
-## Latest Release & APK
-
-- **Version:** `v1.0.0`
-- **Build Command:** `flutter build apk --release`
-- **APK File:** [`apk/`](apk/) → `apk/<AppName>.apk`
-- **Changelog Entry:** See the top section of [CHANGELOG.md](CHANGELOG.md) for the latest release notes and commit progression.
+### Firebase Connection Status
+- **Current State:** Aidquiz runs **offline/locally** and does **not** currently include `firebase_core` or `google-services.json`, so there are no Firebase build errors or missing credential crashes when generating an APK.
+- **To Enable Firebase Later (Optional):**
+  1. Run `flutterfire configure` inside `Source-Code/` to generate `lib/firebase_options.dart` and `android/app/google-services.json`.
+  2. Add `firebase_core` (and `cloud_firestore` / `firebase_auth` if needed) to `Source-Code/pubspec.yaml`.
+  3. Initialize `await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);` in `lib/main.dart`.
 
 ---
 
@@ -101,67 +67,70 @@ To set a custom Android app icon:
 
 ```text
 .
-├── Source-Code/        # Flutter application (lib/, android/, web/, test/, pubspec.yaml)
-├── apk/                # Compiled release APK build output
-├── assets/
-│   └── screenshots/    # App screenshots embedded in README & documentation
-├── .agents/            # Commit progression changelog builder skill
-├── setup/              # Setup scripts (setup.ps1, setup.sh) & workflow instructions
-├── CHANGELOG.md        # Two-commit progression log & release history
-└── README.md           # Project overview & latest release documentation
+├── Source-Code/
+│   ├── android/            # Android Gradle & Manifest (com.aidquiz.app, label: Aidquiz)
+│   ├── lib/
+│   │   ├── main.dart       # App entry point
+│   │   ├── app.dart        # MaterialApp + Light/Dark ThemeMode listener
+│   │   ├── models/
+│   │   │   └── quiz_question.dart
+│   │   ├── screens/
+│   │   │   ├── splash_screen.dart
+│   │   │   ├── welcome_screen.dart
+│   │   │   ├── main_navigation_screen.dart
+│   │   │   ├── home_screen.dart
+│   │   │   ├── quiz_instruction_screen.dart
+│   │   │   ├── quiz_question_screen.dart
+│   │   │   ├── result_screen.dart
+│   │   │   ├── quiz_history_screen.dart
+│   │   │   ├── leaderboard_screen.dart
+│   │   │   ├── profile_screen.dart
+│   │   │   ├── achievements_screen.dart
+│   │   │   ├── settings_screen.dart
+│   │   │   └── help_support_screen.dart
+│   │   ├── theme/
+│   │   │   ├── app_theme.dart
+│   │   │   └── theme_controller.dart
+│   │   └── widgets/
+│   │       ├── quiz_share_sheet.dart
+│   │       └── responsive_layout.dart
+│   ├── test/
+│   │   └── widget_test.dart
+│   ├── web/
+│   └── pubspec.yaml
+├── apk/                    # Output directory for release APK
+├── assets/                 # App icon & screenshots
+└── README.md               # Project workflow & technical documentation
 ```
 
 ---
 
-## Getting Started (How to Run)
+## Getting Started & APK Generation
 
 ### Prerequisites
-- Flutter SDK (latest stable)
-- Android Studio / Android SDK & JDK (for Android builds)
-- Git
+- Flutter SDK (added to `PATH`)
+- Android Studio / Android SDK & JDK 17
 
-### Run Locally
-```bash
-# 1. Clone the repository
-git clone <your-repo-url>
-cd <repo-folder>
-
-# 2. Install Flutter dependencies
+### 1. Install Dependencies & Run Tests
+```powershell
 cd Source-Code
 flutter pub get
+flutter analyze
+flutter test
+```
 
-# 3. Run the app
+### 2. Run on Emulator or Device
+```powershell
+cd Source-Code
 flutter run
 ```
 
-### Build Release APK
-```bash
+### 3. Build Release APK
+```powershell
 cd Source-Code
 flutter build apk --release
 ```
-Copy the generated APK from `Source-Code/build/app/outputs/flutter-apk/app-release.apk` into `apk/<AppName>.apk`.
-
----
-
-## Testing & Verification
-
-| Check | Command | Result |
-|---|---|---|
-| Static Analysis | `flutter analyze` | `<PASS / Notes>` |
-| Unit & Widget Tests | `flutter test` | `<PASS / X tests passed>` |
-| Release Build | `flutter build apk --release` | `<PASS / File size>` |
-| Device / Emulator Test | `flutter run` | `<Device model & notes>` |
-
----
-
-## Limitations & Future Scope
-
-- **Current Limitations:** `<e.g., Local demo data only; no live cloud backend or push notifications yet.>`
-- **Future Enhancements:** `<e.g., Cloud sync, authentication, real-time notifications, analytics.>`
-
----
-
-## Changelog
-
-Every milestone is tracked using a two-commit progression workflow.  
-View the full history in [CHANGELOG.md](CHANGELOG.md).
+Copy the generated APK from `Source-Code/build/app/outputs/flutter-apk/app-release.apk` to `apk/Aidquiz.apk`:
+```powershell
+Copy-Item Source-Code\build\app\outputs\flutter-apk\app-release.apk apk\Aidquiz.apk
+```

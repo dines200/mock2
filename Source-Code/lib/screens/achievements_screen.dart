@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
+import '../widgets/responsive_layout.dart';
 
 class AchievementsScreen extends StatelessWidget {
   const AchievementsScreen({super.key});
@@ -65,9 +66,13 @@ class AchievementsScreen extends StatelessWidget {
         ),
       ),
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(20),
-          children: [
+        child: ResponsiveCenter(
+          child: ListView(
+            padding: EdgeInsets.symmetric(
+              horizontal: ResponsiveHelper.horizontalPadding(context),
+              vertical: 20,
+            ),
+            children: [
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
@@ -156,11 +161,11 @@ class AchievementsScreen extends StatelessWidget {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: _badges.length,
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: ResponsiveHelper.gridColumns(context),
                 mainAxisSpacing: 12,
                 crossAxisSpacing: 12,
-                childAspectRatio: 0.98,
+                mainAxisExtent: 174,
               ),
               itemBuilder: (context, index) {
                 final badge = _badges[index];
@@ -242,7 +247,8 @@ class AchievementsScreen extends StatelessWidget {
                 );
               },
             ),
-          ],
+            ],
+          ),
         ),
       ),
     );

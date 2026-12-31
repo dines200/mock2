@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
 import '../widgets/quiz_share_sheet.dart';
@@ -66,13 +66,13 @@ class ResultScreen extends StatelessWidget {
                 constraints: BoxConstraints(
                   minHeight: constraints.maxHeight - 40,
                 ),
-                child: IntrinsicHeight(
+                child: Center(
                   child: ResponsiveCenter(
                     maxWidth: 560,
                     child: Column(
+                      mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        const Spacer(),
                         Center(
                           child: SizedBox(
                             width: 156,
@@ -168,7 +168,6 @@ class ResultScreen extends StatelessWidget {
                           ],
                         ),
                         const SizedBox(height: 24),
-                        const Spacer(),
                         FilledButton.icon(
                           onPressed: () {
                             Navigator.of(context).pushReplacement(

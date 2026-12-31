@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
+import '../widgets/responsive_layout.dart';
 import 'leaderboard_screen.dart';
 import 'profile_screen.dart';
 import 'quiz_instruction_screen.dart';
@@ -118,9 +119,13 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(20),
-          children: [
+        child: ResponsiveCenter(
+          child: ListView(
+            padding: EdgeInsets.symmetric(
+              horizontal: ResponsiveHelper.horizontalPadding(context),
+              vertical: 20,
+            ),
+            children: [
             Container(
               padding: const EdgeInsets.all(22),
               decoration: BoxDecoration(
@@ -331,11 +336,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: filtered.length,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: ResponsiveHelper.gridColumns(context),
                   mainAxisSpacing: 12,
                   crossAxisSpacing: 12,
-                  childAspectRatio: 1.05,
+                  mainAxisExtent: 158,
                 ),
                 itemBuilder: (context, index) {
                   final category = filtered[index];
@@ -436,7 +441,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   );
                 },
               ),
-          ],
+            ],
+          ),
         ),
       ),
     );

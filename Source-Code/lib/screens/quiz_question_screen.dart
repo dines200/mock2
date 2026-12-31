@@ -1,9 +1,10 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../models/quiz_question.dart';
 import '../theme/app_theme.dart';
+import '../widgets/responsive_layout.dart';
 import 'result_screen.dart';
 
 class QuizQuestionScreen extends StatefulWidget {
@@ -54,8 +55,6 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
   int get _unansweredCount {
     return _selectedAnswers.where((answer) => answer == null).length;
   }
-
-  int get _score => _correctCount;
 
   @override
   void initState() {
@@ -114,17 +113,6 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
       });
       _showResultDialog();
     }
-  }
-
-  void _restartQuiz() {
-    _timer?.cancel();
-    setState(() {
-      _currentIndex = 0;
-      _selectedAnswers = List<int?>.filled(_questions.length, null);
-      _remainingSeconds = widget.timeLimitMinutes * 60;
-      _isFinished = false;
-    });
-    _startTimer();
   }
 
   void _showResultDialog() {
@@ -190,9 +178,13 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
         ],
       ),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
+        child: ResponsiveCenter(
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: ResponsiveHelper.horizontalPadding(context),
+              vertical: 20,
+            ),
+            child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(
@@ -244,7 +236,8 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
               Expanded(
                 child: ListView.separated(
                   itemCount: question.options.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 10),
+                  separatorBuilder: (context, index) =>
+                      const SizedBox(height: 10),
                   itemBuilder: (context, index) {
                     final selectedIndex = _selectedAnswers[_currentIndex];
                     final hasAnswered = selectedIndex != null;
@@ -450,54 +443,10 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
                   ),
                 ],
               ),
-            ],
+              ],
+            ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _ScoreBadge extends StatelessWidget {
-  const _ScoreBadge({
-    required this.label,
-    required this.value,
-    required this.color,
-  });
-
-  final String label;
-  final String value;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withValues(alpha: 0.35)),
-      ),
-      child: Column(
-        children: [
-          Text(
-            value,
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: color,
-            ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: color,
-            ),
-          ),
-        ],
       ),
     );
   }

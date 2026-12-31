@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
 import '../widgets/responsive_layout.dart';
@@ -26,17 +26,17 @@ class WelcomeScreen extends StatelessWidget {
                 constraints: BoxConstraints(
                   minHeight: constraints.maxHeight - 40,
                 ),
-                child: IntrinsicHeight(
+                child: Center(
                   child: ResponsiveCenter(
                     maxWidth: 560,
                     child: Column(
+                      mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        const Spacer(),
                         Center(
                           child: Container(
-                            width: 112,
-                            height: 112,
+                            width: 100,
+                            height: 100,
                             decoration: BoxDecoration(
                               color:
                                   AppTheme.primaryBlue.withValues(alpha: 0.08),
@@ -49,12 +49,12 @@ class WelcomeScreen extends StatelessWidget {
                             ),
                             child: const Icon(
                               Icons.medical_services_rounded,
-                              size: 58,
+                              size: 52,
                               color: AppTheme.accentRed,
                             ),
                           ),
                         ),
-                        const SizedBox(height: 28),
+                        const SizedBox(height: 20),
                         Text(
                           'Welcome to Aidquiz',
                           style: textTheme.headlineMedium?.copyWith(
@@ -74,29 +74,29 @@ class WelcomeScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 18),
+                        const SizedBox(height: 16),
                         Text(
                           'First aid is the immediate care given to someone who is injured or suddenly ill before professional medical help arrives.',
                           style: textTheme.bodyLarge?.copyWith(
                             color: colorScheme.onSurfaceVariant,
-                            height: 1.5,
+                            height: 1.45,
                           ),
                           textAlign: TextAlign.center,
                         ),
-                        const SizedBox(height: 28),
+                        const SizedBox(height: 22),
                         const _IntroPoint(
                           icon: Icons.favorite_rounded,
                           color: AppTheme.accentRed,
                           text:
                               'Preserve life and prevent conditions from worsening.',
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 10),
                         const _IntroPoint(
                           icon: Icons.timer_rounded,
                           color: AppTheme.primaryBlue,
                           text: 'Respond quickly with clear, simple steps.',
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 10),
                         const _IntroPoint(
                           icon: Icons.quiz_rounded,
                           color: AppTheme.accentRed,
@@ -104,7 +104,6 @@ class WelcomeScreen extends StatelessWidget {
                               'Practice essential skills through short quizzes.',
                         ),
                         const SizedBox(height: 24),
-                        const Spacer(),
                         FilledButton.icon(
                           onPressed: () {
                             Navigator.of(context).pushReplacement(
@@ -122,7 +121,6 @@ class WelcomeScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 12),
                       ],
                     ),
                   ),

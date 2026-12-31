@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
+import '../widgets/responsive_layout.dart';
 
 class LeaderboardScreen extends StatelessWidget {
   const LeaderboardScreen({super.key});
@@ -65,9 +66,13 @@ class LeaderboardScreen extends StatelessWidget {
         ),
       ),
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(20),
-          children: [
+        child: ResponsiveCenter(
+          child: ListView(
+            padding: EdgeInsets.symmetric(
+              horizontal: ResponsiveHelper.horizontalPadding(context),
+              vertical: 20,
+            ),
+            children: [
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
               decoration: BoxDecoration(
@@ -239,7 +244,8 @@ class LeaderboardScreen extends StatelessWidget {
                 ),
               );
             }),
-          ],
+            ],
+          ),
         ),
       ),
     );
