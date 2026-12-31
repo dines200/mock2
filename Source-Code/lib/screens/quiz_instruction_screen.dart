@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import '../widgets/quiz_share_sheet.dart';
 import 'quiz_question_screen.dart';
 
 class QuizInstructionScreen extends StatelessWidget {
@@ -34,6 +35,20 @@ class QuizInstructionScreen extends StatelessWidget {
           'Quiz Instructions',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
+        actions: [
+          IconButton(
+            tooltip: 'Share Quiz',
+            icon: const Icon(Icons.share_rounded),
+            onPressed: () {
+              QuizShareSheet.show(
+                context,
+                title: 'Share Quiz with Friends',
+                shareMessage:
+                    'Join me on Aidquiz! Test your first aid skills with the $categoryTitle quiz ($totalQuestions questions, $timeLimitMinutes min).',
+              );
+            },
+          ),
+        ],
       ),
       body: SafeArea(
         child: Column(
