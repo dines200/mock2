@@ -156,8 +156,8 @@ class HomeScreen extends StatelessWidget {
                       Navigator.of(context).push(
                         MaterialPageRoute<void>(
                           builder: (_) => const QuizInstructionScreen(
-                            categoryTitle: 'Basic First Aid',
-                            totalQuestions: 10,
+                            categoryTitle: 'Daily First Aid Quiz',
+                            totalQuestions: 5,
                             timeLimitMinutes: 5,
                           ),
                         ),
@@ -165,7 +165,7 @@ class HomeScreen extends StatelessWidget {
                     },
                     icon: const Icon(Icons.play_arrow_rounded),
                     label: const Text(
-                      'Start Quick Quiz',
+                      'Start Daily Quiz (5 Qs)',
                       style: TextStyle(fontWeight: FontWeight.bold),
                     ),
                   ),

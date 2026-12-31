@@ -16,6 +16,63 @@ class QuizData {
   QuizData._();
 
   static const Map<String, List<QuizQuestion>> byCategory = {
+    'Daily First Aid Quiz': [
+      QuizQuestion(
+        question: 'What is the very first step before helping an injured person?',
+        options: [
+          'Check that the scene is safe',
+          'Move the person immediately',
+          'Offer them water',
+          'Remove their jacket',
+        ],
+        correctIndex: 0,
+        explanation: 'Ensuring scene safety protects both you and the victim.',
+      ),
+      QuizQuestion(
+        question: 'How many chest compressions per minute are recommended for adult CPR?',
+        options: [
+          '40–60 per minute',
+          '60–80 per minute',
+          '100–120 per minute',
+          '150–180 per minute',
+        ],
+        correctIndex: 2,
+        explanation: 'Push hard and fast at a rate of 100–120 compressions per minute.',
+      ),
+      QuizQuestion(
+        question: 'What is the best immediate first aid for a minor burn?',
+        options: [
+          'Apply butter',
+          'Cool under cool running water for 10–20 minutes',
+          'Put ice directly on the burn',
+          'Pop any blisters',
+        ],
+        correctIndex: 1,
+        explanation: 'Cool running water reduces heat and limits tissue damage.',
+      ),
+      QuizQuestion(
+        question: 'How should you stop severe bleeding from a wound?',
+        options: [
+          'Apply firm, direct pressure with a clean cloth',
+          'Rinse with hot water',
+          'Leave it open to air',
+          'Massage around the cut',
+        ],
+        correctIndex: 0,
+        explanation: 'Direct pressure helps control and stop blood loss.',
+      ),
+      QuizQuestion(
+        question: 'What should you do for a suspected broken bone?',
+        options: [
+          'Try to straighten it yourself',
+          'Keep the injured area still and immobilized',
+          'Ask the person to keep moving it',
+          'Apply strong heat immediately',
+        ],
+        correctIndex: 1,
+        explanation: 'Immobilizing the limb prevents further injury and eases pain.',
+      ),
+    ],
     'Basic First Aid': [
       QuizQuestion(
         question: 'What is the very first step when arriving at an emergency scene?',
