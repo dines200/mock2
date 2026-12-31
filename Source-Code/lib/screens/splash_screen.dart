@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../theme/app_theme.dart';
 import 'home_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -65,19 +66,18 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
       body: Container(
         width: double.infinity,
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
             colors: [
-              colorScheme.primary,
-              colorScheme.primaryContainer,
+              AppTheme.primaryBlue,
+              AppTheme.secondaryBlue,
             ],
           ),
         ),
@@ -92,36 +92,52 @@ class _SplashScreenState extends State<SplashScreen>
                   child: Column(
                     children: [
                       Container(
-                        width: 112,
-                        height: 112,
+                        width: 116,
+                        height: 116,
                         decoration: BoxDecoration(
-                          color: colorScheme.onPrimary.withValues(alpha: 0.16),
-                          borderRadius: BorderRadius.circular(28),
+                          color: AppTheme.pureWhite,
+                          borderRadius: BorderRadius.circular(30),
                           border: Border.all(
-                            color: colorScheme.onPrimary.withValues(alpha: 0.3),
-                            width: 1.5,
+                            color: AppTheme.accentRed,
+                            width: 3,
                           ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.18),
+                              blurRadius: 18,
+                              offset: const Offset(0, 8),
+                            ),
+                          ],
                         ),
-                        child: Icon(
+                        child: const Icon(
                           Icons.quiz_rounded,
                           size: 64,
-                          color: colorScheme.onPrimary,
+                          color: AppTheme.primaryBlue,
                         ),
                       ),
                       const SizedBox(height: 24),
                       Text(
                         'Aidquiz',
                         style: textTheme.displaySmall?.copyWith(
-                          color: colorScheme.onPrimary,
+                          color: AppTheme.pureWhite,
                           fontWeight: FontWeight.bold,
                           letterSpacing: 1.2,
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: 10),
+                      Container(
+                        width: 56,
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: AppTheme.accentRed,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
                       Text(
                         'Learn faster. Quiz smarter.',
                         style: textTheme.titleMedium?.copyWith(
-                          color: colorScheme.onPrimary.withValues(alpha: 0.85),
+                          color: AppTheme.pureWhite.withValues(alpha: 0.9),
                         ),
                       ),
                     ],
@@ -129,14 +145,14 @@ class _SplashScreenState extends State<SplashScreen>
                 ),
               ),
               const Spacer(),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 36),
+              const Padding(
+                padding: EdgeInsets.only(bottom: 36),
                 child: SizedBox(
                   width: 28,
                   height: 28,
                   child: CircularProgressIndicator(
-                    strokeWidth: 2.8,
-                    color: colorScheme.onPrimary,
+                    strokeWidth: 3,
+                    color: AppTheme.pureWhite,
                   ),
                 ),
               ),
