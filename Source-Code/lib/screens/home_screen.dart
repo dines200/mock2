@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import 'leaderboard_screen.dart';
 import 'profile_screen.dart';
 import 'quiz_instruction_screen.dart';
 
@@ -52,6 +53,17 @@ class HomeScreen extends StatelessWidget {
           style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 0.8),
         ),
         actions: [
+          IconButton(
+            tooltip: 'Leaderboard',
+            icon: const Icon(Icons.emoji_events_rounded),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const LeaderboardScreen(),
+                ),
+              );
+            },
+          ),
           IconButton(
             tooltip: 'Profile',
             icon: const Icon(Icons.person_rounded),
