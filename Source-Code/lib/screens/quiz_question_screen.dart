@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../models/quiz_question.dart';
 import '../theme/app_theme.dart';
+import 'result_screen.dart';
 
 class QuizQuestionScreen extends StatefulWidget {
   const QuizQuestionScreen({
@@ -127,90 +128,17 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
   }
 
   void _showResultDialog() {
-    showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      builder: (dialogContext) {
-        final total = _questions.length;
-        final correct = _correctCount;
-        final incorrect = _incorrectCount;
-        final unanswered = _unansweredCount;
-        final percentage = total == 0 ? 0 : ((correct / total) * 100).round();
-        final passed = correct >= (total / 2).ceil();
-        return AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
-          title: Row(
-            children: [
-              Icon(
-                passed ? Icons.emoji_events_rounded : Icons.refresh_rounded,
-                color: passed ? AppTheme.primaryBlue : AppTheme.accentRed,
-              ),
-              const SizedBox(width: 8),
-              Text(passed ? 'Great Job!' : 'Keep Practicing'),
-            ],
-          ),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                'Total Score: $correct / $total ($percentage%)',
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: AppTheme.primaryBlue,
-                    ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 6),
-              Text(
-                widget.categoryTitle,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    ),
-              ),
-              const SizedBox(height: 16),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  _ScoreBadge(
-                    label: 'Correct',
-                    value: '$correct',
-                    color: Colors.green.shade700,
-                  ),
-                  _ScoreBadge(
-                    label: 'Incorrect',
-                    value: '$incorrect',
-                    color: AppTheme.accentRed,
-                  ),
-                  if (unanswered > 0)
-                    _ScoreBadge(
-                      label: 'Skipped',
-                      value: '$unanswered',
-                      color: AppTheme.primaryBlue,
-                    ),
-                ],
-              ),
-            ],
-          ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.of(dialogContext).pop();
-                _restartQuiz();
-              },
-              child: const Text('Retry'),
-            ),
-            FilledButton(
-              onPressed: () {
-                Navigator.of(dialogContext).pop();
-                Navigator.of(context).popUntil((route) => route.isFirst);
-              },
-              child: const Text('Back to Home'),
-            ),
-          ],
-        );
-      },
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (_) => ResultScreen(
+          categoryTitle: widget.categoryTitle,
+          totalQuestions: _questions.length,
+          correctAnswers: _correctCount,
+          incorrectAnswers: _incorrectCount,
+          skippedAnswers: _unansweredCount,
+          timeLimitMinutes: widget.timeLimitMinutes,
+        ),
+      ),
     );
   }
 
