@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 import '../theme/theme_controller.dart';
+import 'help_support_screen.dart';
 import 'welcome_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -277,6 +278,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     subtitle: Text(
                       'For educational quiz practice only. In a real emergency, always call professional medical services.',
                     ),
+                  ),
+                  const Divider(height: 1),
+                  ListTile(
+                    leading: const Icon(
+                      Icons.support_agent_rounded,
+                      color: AppTheme.primaryBlue,
+                    ),
+                    title: const Text('Help & Support'),
+                    subtitle: const Text('FAQs and contact information'),
+                    trailing: const Icon(
+                      Icons.chevron_right_rounded,
+                      color: AppTheme.primaryBlue,
+                    ),
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const HelpSupportScreen(),
+                        ),
+                      );
+                    },
                   ),
                 ],
               ),
