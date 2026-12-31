@@ -29,7 +29,7 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
 
   static const List<String> _optionLabels = ['A', 'B', 'C', 'D'];
 
-  int get _score {
+  int get _correctCount {
     var total = 0;
     for (var i = 0; i < _questions.length; i++) {
       if (_selectedAnswers[i] == _questions[i].correctIndex) {
@@ -38,6 +38,23 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
     }
     return total;
   }
+
+  int get _incorrectCount {
+    var total = 0;
+    for (var i = 0; i < _questions.length; i++) {
+      final answer = _selectedAnswers[i];
+      if (answer != null && answer != _questions[i].correctIndex) {
+        total++;
+      }
+    }
+    return total;
+  }
+
+  int get _unansweredCount {
+    return _selectedAnswers.where((answer) => answer == null).length;
+  }
+
+  int get _score => _correctCount;
 
   @override
   void initState() {
@@ -115,7 +132,11 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
       barrierDismissible: false,
       builder: (dialogContext) {
         final total = _questions.length;
-        final passed = _score >= (total / 2).ceil();
+        final correct = _correctCount;
+        final incorrect = _incorrectCount;
+        final unanswered = _unansweredCount;
+        final percentage = total == 0 ? 0 : ((correct / total) * 100).round();
+        final passed = correct >= (total / 2).ceil();
         return AlertDialog(
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
@@ -134,18 +155,41 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'You scored $_score out of $total',
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                'Total Score: $correct / $total ($percentage%)',
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: AppTheme.primaryBlue,
                     ),
+                textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 6),
               Text(
                 widget.categoryTitle,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
+              ),
+              const SizedBox(height: 16),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  _ScoreBadge(
+                    label: 'Correct',
+                    value: '$correct',
+                    color: Colors.green.shade700,
+                  ),
+                  _ScoreBadge(
+                    label: 'Incorrect',
+                    value: '$incorrect',
+                    color: AppTheme.accentRed,
+                  ),
+                  if (unanswered > 0)
+                    _ScoreBadge(
+                      label: 'Skipped',
+                      value: '$unanswered',
+                      color: AppTheme.primaryBlue,
+                    ),
+                ],
               ),
             ],
           ),
@@ -481,6 +525,51 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _ScoreBadge extends StatelessWidget {
+  const _ScoreBadge({
+    required this.label,
+    required this.value,
+    required this.color,
+  });
+
+  final String label;
+  final String value;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color.withValues(alpha: 0.35)),
+      ),
+      child: Column(
+        children: [
+          Text(
+            value,
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: color,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: color,
+            ),
+          ),
+        ],
       ),
     );
   }
