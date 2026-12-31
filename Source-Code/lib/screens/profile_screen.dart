@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import 'achievements_screen.dart';
 import 'quiz_history_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -279,6 +280,34 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                 ),
               ],
+            ),
+            const SizedBox(height: 12),
+            Card(
+              child: ListTile(
+                leading: const CircleAvatar(
+                  backgroundColor: Color(0xFFFFEBEE),
+                  child: Icon(
+                    Icons.workspace_premium_rounded,
+                    color: AppTheme.accentRed,
+                  ),
+                ),
+                title: const Text(
+                  'Achievements',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                subtitle: const Text('4 of 6 badges unlocked'),
+                trailing: const Icon(
+                  Icons.chevron_right_rounded,
+                  color: AppTheme.primaryBlue,
+                ),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const AchievementsScreen(),
+                    ),
+                  );
+                },
+              ),
             ),
             const SizedBox(height: 24),
             Row(
