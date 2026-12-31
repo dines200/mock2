@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import 'profile_screen.dart';
 import 'quiz_instruction_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -50,6 +51,19 @@ class HomeScreen extends StatelessWidget {
           'Aidquiz',
           style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 0.8),
         ),
+        actions: [
+          IconButton(
+            tooltip: 'Profile',
+            icon: const Icon(Icons.person_rounded),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const ProfileScreen(),
+                ),
+              );
+            },
+          ),
+        ],
       ),
       body: SafeArea(
         child: ListView(
