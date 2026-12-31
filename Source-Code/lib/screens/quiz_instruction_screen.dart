@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import 'quiz_question_screen.dart';
 
 class QuizInstructionScreen extends StatelessWidget {
   const QuizInstructionScreen({
@@ -191,9 +192,12 @@ class QuizInstructionScreen extends StatelessWidget {
                 width: double.infinity,
                 child: FilledButton.icon(
                   onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text('$categoryTitle quiz starting soon.'),
+                    Navigator.of(context).pushReplacement(
+                      MaterialPageRoute<void>(
+                        builder: (_) => QuizQuestionScreen(
+                          categoryTitle: categoryTitle,
+                          timeLimitMinutes: timeLimitMinutes,
+                        ),
                       ),
                     );
                   },
