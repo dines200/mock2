@@ -274,14 +274,52 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
                   itemCount: question.options.length,
                   separatorBuilder: (_, _) => const SizedBox(height: 10),
                   itemBuilder: (context, index) {
-                    final isSelected = _selectedAnswers[_currentIndex] == index;
+                    final selectedIndex = _selectedAnswers[_currentIndex];
+                    final hasAnswered = selectedIndex != null;
+                    final isSelected = selectedIndex == index;
+                    final isCorrect = index == question.correctIndex;
+
+                    Color borderColor = colorScheme.outline;
+                    Color bgColor = colorScheme.surface;
+                    Color badgeColor = colorScheme.surfaceContainerHighest;
+                    Color badgeTextColor = AppTheme.primaryBlue;
+                    IconData trailingIcon = Icons.radio_button_off_rounded;
+                    Color trailingColor = colorScheme.outline;
+
+                    if (hasAnswered) {
+                      if (isCorrect) {
+                        borderColor = Colors.green.shade600;
+                        bgColor = Colors.green.withValues(alpha: 0.1);
+                        badgeColor = Colors.green.shade600;
+                        badgeTextColor = AppTheme.pureWhite;
+                        trailingIcon = Icons.check_circle_rounded;
+                        trailingColor = Colors.green.shade600;
+                      } else if (isSelected) {
+                        borderColor = AppTheme.accentRed;
+                        bgColor = AppTheme.accentRed.withValues(alpha: 0.1);
+                        badgeColor = AppTheme.accentRed;
+                        badgeTextColor = AppTheme.pureWhite;
+                        trailingIcon = Icons.cancel_rounded;
+                        trailingColor = AppTheme.accentRed;
+                      }
+                    } else if (isSelected) {
+                      borderColor = AppTheme.primaryBlue;
+                      bgColor = AppTheme.primaryBlue.withValues(alpha: 0.1);
+                      badgeColor = AppTheme.primaryBlue;
+                      badgeTextColor = AppTheme.pureWhite;
+                      trailingIcon = Icons.radio_button_checked_rounded;
+                      trailingColor = AppTheme.primaryBlue;
+                    }
+
                     return InkWell(
                       borderRadius: BorderRadius.circular(14),
-                      onTap: () {
-                        setState(() {
-                          _selectedAnswers[_currentIndex] = index;
-                        });
-                      },
+                      onTap: hasAnswered
+                          ? null
+                          : () {
+                              setState(() {
+                                _selectedAnswers[_currentIndex] = index;
+                              });
+                            },
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 180),
                         padding: const EdgeInsets.symmetric(
@@ -289,15 +327,13 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
                           vertical: 14,
                         ),
                         decoration: BoxDecoration(
-                          color: isSelected
-                              ? AppTheme.primaryBlue.withValues(alpha: 0.1)
-                              : colorScheme.surface,
+                          color: bgColor,
                           borderRadius: BorderRadius.circular(14),
                           border: Border.all(
-                            color: isSelected
-                                ? AppTheme.primaryBlue
-                                : colorScheme.outline,
-                            width: isSelected ? 2 : 1,
+                            color: borderColor,
+                            width: (isSelected || (hasAnswered && isCorrect))
+                                ? 2
+                                : 1,
                           ),
                         ),
                         child: Row(
@@ -307,18 +343,14 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
                               height: 32,
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
-                                color: isSelected
-                                    ? AppTheme.primaryBlue
-                                    : colorScheme.surfaceContainerHighest,
+                                color: badgeColor,
                                 shape: BoxShape.circle,
                               ),
                               child: Text(
                                 _optionLabels[index],
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
-                                  color: isSelected
-                                      ? AppTheme.pureWhite
-                                      : AppTheme.primaryBlue,
+                                  color: badgeTextColor,
                                 ),
                               ),
                             ),
@@ -327,20 +359,17 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
                               child: Text(
                                 question.options[index],
                                 style: textTheme.bodyMedium?.copyWith(
-                                  fontWeight: isSelected
-                                      ? FontWeight.w600
-                                      : FontWeight.normal,
+                                  fontWeight:
+                                      (isSelected || (hasAnswered && isCorrect))
+                                          ? FontWeight.w600
+                                          : FontWeight.normal,
                                 ),
                               ),
                             ),
                             const SizedBox(width: 8),
                             Icon(
-                              isSelected
-                                  ? Icons.radio_button_checked_rounded
-                                  : Icons.radio_button_off_rounded,
-                              color: isSelected
-                                  ? AppTheme.primaryBlue
-                                  : colorScheme.outline,
+                              trailingIcon,
+                              color: trailingColor,
                               size: 22,
                             ),
                           ],
@@ -350,6 +379,64 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
                   },
                 ),
               ),
+              if (_selectedAnswers[_currentIndex] != null) ...[
+                const SizedBox(height: 10),
+                Builder(
+                  builder: (context) {
+                    final isAnswerCorrect =
+                        _selectedAnswers[_currentIndex] ==
+                            question.correctIndex;
+                    final feedbackColor = isAnswerCorrect
+                        ? Colors.green.shade700
+                        : AppTheme.accentRed;
+                    return Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: feedbackColor.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: feedbackColor.withValues(alpha: 0.4),
+                        ),
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(
+                            isAnswerCorrect
+                                ? Icons.check_circle_rounded
+                                : Icons.error_rounded,
+                            color: feedbackColor,
+                            size: 22,
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  isAnswerCorrect ? 'Correct!' : 'Incorrect',
+                                  style: textTheme.titleSmall?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    color: feedbackColor,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  question.explanation,
+                                  style: textTheme.bodySmall?.copyWith(
+                                    color: colorScheme.onSurface,
+                                    height: 1.35,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+              ],
               const SizedBox(height: 12),
               Row(
                 children: [
