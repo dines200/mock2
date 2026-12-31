@@ -126,9 +126,10 @@ class LeaderboardScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             ..._entries.map((entry) {
+              final medal = _MedalStyle.forRank(entry.rank);
               final accentColor = entry.isCurrentUser
                   ? AppTheme.accentRed
-                  : AppTheme.primaryBlue;
+                  : (medal?.primaryColor ?? AppTheme.primaryBlue);
               return Padding(
                 padding: const EdgeInsets.only(bottom: 10),
                 child: Card(
@@ -137,21 +138,29 @@ class LeaderboardScreen extends StatelessWidget {
                     side: BorderSide(
                       color: entry.isCurrentUser
                           ? AppTheme.accentRed
-                          : const Color(0xFFDCE4F2),
-                      width: entry.isCurrentUser ? 2 : 1,
+                          : (medal?.borderColor ?? const Color(0xFFDCE4F2)),
+                      width: (entry.isCurrentUser || medal != null) ? 2 : 1,
                     ),
                   ),
                   child: ListTile(
                     leading: CircleAvatar(
-                      backgroundColor: accentColor.withValues(alpha: 0.12),
-                      child: Text(
-                        '#${entry.rank}',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 13,
-                          color: accentColor,
-                        ),
-                      ),
+                      backgroundColor: medal != null
+                          ? medal.primaryColor.withValues(alpha: 0.2)
+                          : accentColor.withValues(alpha: 0.12),
+                      child: medal != null
+                          ? Icon(
+                              Icons.workspace_premium_rounded,
+                              color: medal.primaryColor,
+                              size: 24,
+                            )
+                          : Text(
+                              '#${entry.rank}',
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 13,
+                                color: accentColor,
+                              ),
+                            ),
                     ),
                     title: Row(
                       children: [
@@ -162,6 +171,27 @@ class LeaderboardScreen extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
+                        if (medal != null) ...[
+                          const SizedBox(width: 6),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: medal.primaryColor,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Text(
+                              medal.label,
+                              style: TextStyle(
+                                color: medal.textColor,
+                                fontSize: 9,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ],
                         if (entry.isCurrentUser) ...[
                           const SizedBox(width: 6),
                           Container(
@@ -228,22 +258,54 @@ class _PodiumItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isFirst = entry.rank == 1;
-    final badgeColor = isFirst ? AppTheme.accentRed : AppTheme.pureWhite;
-    final badgeTextColor = isFirst ? AppTheme.pureWhite : AppTheme.primaryBlue;
+    final medal = _MedalStyle.forRank(entry.rank)!;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        CircleAvatar(
-          radius: isFirst ? 24 : 20,
-          backgroundColor: badgeColor,
-          child: Text(
-            '#${entry.rank}',
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: badgeTextColor,
+        Stack(
+          alignment: Alignment.topRight,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(2.5),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: medal.primaryColor,
+                boxShadow: [
+                  BoxShadow(
+                    color: medal.primaryColor.withValues(alpha: 0.45),
+                    blurRadius: 10,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: CircleAvatar(
+                radius: isFirst ? 26 : 21,
+                backgroundColor: AppTheme.pureWhite,
+                child: Icon(
+                  Icons.workspace_premium_rounded,
+                  color: medal.primaryColor,
+                  size: isFirst ? 30 : 24,
+                ),
+              ),
             ),
-          ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+              decoration: BoxDecoration(
+                color: medal.primaryColor,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: AppTheme.pureWhite, width: 1.5),
+              ),
+              child: Text(
+                '${entry.rank}',
+                style: TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.bold,
+                  color: medal.textColor,
+                ),
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: 6),
         SizedBox(
@@ -259,13 +321,26 @@ class _PodiumItem extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
           ),
         ),
+        const SizedBox(height: 2),
+        Text(
+          medal.label,
+          style: TextStyle(
+            color: medal.primaryColor,
+            fontWeight: FontWeight.bold,
+            fontSize: 10,
+            letterSpacing: 0.6,
+          ),
+        ),
         const SizedBox(height: 4),
         Container(
           width: 72,
           height: height,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: AppTheme.pureWhite.withValues(alpha: isFirst ? 0.25 : 0.16),
+            color: medal.primaryColor.withValues(alpha: 0.24),
+            border: Border(
+              top: BorderSide(color: medal.primaryColor, width: 3),
+            ),
             borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
           ),
           child: Text(
@@ -279,6 +354,48 @@ class _PodiumItem extends StatelessWidget {
         ),
       ],
     );
+  }
+}
+
+class _MedalStyle {
+  const _MedalStyle({
+    required this.label,
+    required this.primaryColor,
+    required this.borderColor,
+    required this.textColor,
+  });
+
+  final String label;
+  final Color primaryColor;
+  final Color borderColor;
+  final Color textColor;
+
+  static _MedalStyle? forRank(int rank) {
+    switch (rank) {
+      case 1:
+        return const _MedalStyle(
+          label: 'GOLD',
+          primaryColor: Color(0xFFD4A017),
+          borderColor: Color(0xFFF5C842),
+          textColor: AppTheme.pureWhite,
+        );
+      case 2:
+        return const _MedalStyle(
+          label: 'SILVER',
+          primaryColor: Color(0xFF8A9BA8),
+          borderColor: Color(0xFFB8C4CC),
+          textColor: AppTheme.pureWhite,
+        );
+      case 3:
+        return const _MedalStyle(
+          label: 'BRONZE',
+          primaryColor: Color(0xFFB87333),
+          borderColor: Color(0xFFD29357),
+          textColor: AppTheme.pureWhite,
+        );
+      default:
+        return null;
+    }
   }
 }
 
