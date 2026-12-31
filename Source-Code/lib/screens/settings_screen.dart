@@ -3,8 +3,34 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'welcome_screen.dart';
 
-class SettingsScreen extends StatelessWidget {
+class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
+
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  bool _remindersEnabled = true;
+  TimeOfDay _reminderTime = const TimeOfDay(hour: 9, minute: 0);
+
+  Future<void> _pickReminderTime() async {
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: _reminderTime,
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      _reminderTime = picked;
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          'Daily quiz reminder set for ${_reminderTime.format(context)}.',
+        ),
+      ),
+    );
+  }
 
   void _confirmLogout(BuildContext context) {
     showDialog<void>(
@@ -61,6 +87,81 @@ class SettingsScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
+            Row(
+              children: [
+                Container(
+                  width: 4,
+                  height: 22,
+                  decoration: BoxDecoration(
+                    color: AppTheme.accentRed,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  'Notifications',
+                  style: textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: colorScheme.onSurface,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Card(
+              child: Column(
+                children: [
+                  SwitchListTile(
+                    secondary: const Icon(
+                      Icons.notifications_active_outlined,
+                      color: AppTheme.primaryBlue,
+                    ),
+                    title: const Text(
+                      'Daily Practice Reminder',
+                      style: TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    subtitle: Text(
+                      _remindersEnabled
+                          ? 'We will remind you to practice first aid quizzes.'
+                          : 'Reminders are turned off.',
+                    ),
+                    activeThumbColor: AppTheme.accentRed,
+                    value: _remindersEnabled,
+                    onChanged: (value) {
+                      setState(() {
+                        _remindersEnabled = value;
+                      });
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            value
+                                ? 'Practice reminders enabled for ${_reminderTime.format(context)}.'
+                                : 'Practice reminders disabled.',
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                  if (_remindersEnabled) ...[
+                    const Divider(height: 1),
+                    ListTile(
+                      leading: const Icon(
+                        Icons.schedule_rounded,
+                        color: AppTheme.primaryBlue,
+                      ),
+                      title: const Text('Reminder Time'),
+                      subtitle: Text(_reminderTime.format(context)),
+                      trailing: const Icon(
+                        Icons.chevron_right_rounded,
+                        color: AppTheme.primaryBlue,
+                      ),
+                      onTap: _pickReminderTime,
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            const SizedBox(height: 24),
             Row(
               children: [
                 Container(
