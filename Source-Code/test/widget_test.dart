@@ -1,13 +1,11 @@
+import 'package:aidquiz/app.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:rainwater_calculator/app.dart';
-
 void main() {
-  testWidgets('App shell renders navigation', (tester) async {
-    await tester.pumpWidget(const RainWaterApp());
-    expect(find.text('RainWater'), findsOneWidget);
-    expect(find.text('Calculate'), findsOneWidget);
-    expect(find.text('History'), findsOneWidget);
-    expect(find.text('Guide'), findsOneWidget);
+  testWidgets('Aidquiz app renders home screen', (WidgetTester tester) async {
+    await tester.pumpWidget(const AidquizApp());
+
+    expect(find.text('Aidquiz'), findsOneWidget);
+    expect(find.text('Welcome to Aidquiz'), findsOneWidget);
   });
 }
