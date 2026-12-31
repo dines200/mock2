@@ -7,27 +7,33 @@ class HomeScreen extends StatelessWidget {
 
   static const List<_QuizCategory> _categories = [
     _QuizCategory(
-      title: 'General Knowledge',
-      subtitle: '15 questions',
-      icon: Icons.public_rounded,
+      title: 'Basic First Aid',
+      subtitle: '10 questions',
+      icon: Icons.medical_services_rounded,
       accentColor: AppTheme.primaryBlue,
     ),
     _QuizCategory(
-      title: 'Science',
-      subtitle: '12 questions',
-      icon: Icons.science_rounded,
-      accentColor: AppTheme.accentRed,
-    ),
-    _QuizCategory(
-      title: 'Technology',
+      title: 'CPR',
       subtitle: '10 questions',
-      icon: Icons.memory_rounded,
+      icon: Icons.favorite_rounded,
       accentColor: AppTheme.accentRed,
     ),
     _QuizCategory(
-      title: 'History',
-      subtitle: '12 questions',
-      icon: Icons.history_edu_rounded,
+      title: 'Burns',
+      subtitle: '8 questions',
+      icon: Icons.local_fire_department_rounded,
+      accentColor: AppTheme.accentRed,
+    ),
+    _QuizCategory(
+      title: 'Bleeding',
+      subtitle: '8 questions',
+      icon: Icons.bloodtype_rounded,
+      accentColor: AppTheme.primaryBlue,
+    ),
+    _QuizCategory(
+      title: 'Fractures',
+      subtitle: '8 questions',
+      icon: Icons.healing_rounded,
       accentColor: AppTheme.primaryBlue,
     ),
   ];
