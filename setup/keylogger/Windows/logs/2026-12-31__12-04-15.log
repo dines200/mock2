@@ -54,3 +54,7 @@ retry_option_[RSHIFT];add_a_button_to_restart_the_quizs
 bach_[BACKSPACE][BACKSPACE]k_to_home
 user_profile_[RSHIFT];create_the_profile_pag_[BACKSPACE]e_for_the_usre_[BACKSPACE][BACKSPACE][BACKSPACE]er_quiz_scores_and_learnib[BACKSPACE]ng_progress
 progress_tracking_[RSHIFT];dispaly_the_user's_quiz_scores_and_learning_progress[UP][UP][UP][UP]
+[DOWN][LEFT][BACKSPACE]2
+[UP][UP][UP][UP]
+leaderboard_[RSHIFT];crate_a_leaderboard_showing_users_quizs_scores_
+setting_page_[BACKSPACE]s_[RSHIFT];craete_[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]a[BACKSPACE]eate_a_setting_page_with_logout_a[BACKSPACE]the_app_information[UP][UP][UP]
