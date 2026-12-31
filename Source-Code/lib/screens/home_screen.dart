@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import 'quiz_instruction_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -114,9 +115,13 @@ class HomeScreen extends StatelessWidget {
                   const SizedBox(height: 18),
                   FilledButton.icon(
                     onPressed: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Quiz session coming soon.'),
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const QuizInstructionScreen(
+                            categoryTitle: 'Basic First Aid',
+                            totalQuestions: 10,
+                            timeLimitMinutes: 5,
+                          ),
                         ),
                       );
                     },
@@ -167,9 +172,16 @@ class HomeScreen extends StatelessWidget {
                   child: InkWell(
                     borderRadius: BorderRadius.circular(16),
                     onTap: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text('${category.title} quiz coming soon.'),
+                      final questionCount =
+                          int.tryParse(category.subtitle.split(' ').first) ??
+                              10;
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => QuizInstructionScreen(
+                            categoryTitle: category.title,
+                            totalQuestions: questionCount,
+                            timeLimitMinutes: 5,
+                          ),
                         ),
                       );
                     },
