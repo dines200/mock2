@@ -322,6 +322,16 @@ class _QuizQuestionScreenState extends State<QuizQuestionScreen> {
                                 ),
                               ),
                             ),
+                            const SizedBox(width: 8),
+                            Icon(
+                              isSelected
+                                  ? Icons.radio_button_checked_rounded
+                                  : Icons.radio_button_off_rounded,
+                              color: isSelected
+                                  ? AppTheme.primaryBlue
+                                  : colorScheme.outline,
+                              size: 22,
+                            ),
                           ],
                         ),
                       ),
